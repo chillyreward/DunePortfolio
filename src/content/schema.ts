@@ -11,6 +11,7 @@ export type ImageRef = z.infer<typeof ImageRefSchema>;
 export const ProjectSlugSchema = z.enum([
   'smart-chama',
   'saka',
+  'dogear',
   'oppolia',
   'sucre-bushworks',
   'gikuyu-translator',
@@ -48,6 +49,17 @@ export const ProjectSchema = z.object({
   permission: z.boolean(),
 });
 export type Project = z.infer<typeof ProjectSchema>;
+
+export const NowItemSchema = z.object({
+  id: z.string(),
+  title: z.string().min(1),
+  kind: z.string().min(1),
+  summary: z.string().min(1),
+  status: z.string().min(1),
+  href: z.string().url().nullable(),
+  linkLabel: z.string().nullable(),
+});
+export type NowItem = z.infer<typeof NowItemSchema>;
 
 export const HackathonIdSchema = z.enum(['red-white-build', 'beorchild']);
 export type HackathonId = z.infer<typeof HackathonIdSchema>;

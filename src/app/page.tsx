@@ -7,6 +7,7 @@ import { Realm } from '@/components/realm/Realm';
 import { RealmMarker } from '@/components/realm/RealmMarker';
 import { Hero } from '@/components/home/Hero';
 import { ProjectRow } from '@/components/work/ProjectRow';
+import { NowBuilding } from '@/components/work/NowBuilding';
 import { HackathonTimeline } from '@/components/hackathons/HackathonTimeline';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { CopyEmailButton } from '@/components/interactions/CopyEmailButton';
@@ -106,6 +107,9 @@ export default function HomePage() {
           </Button>
         </Container>
       </Realm>
+
+      {/* 2c. Currently building (Arrakis) */}
+      <NowBuilding />
 
       {/* 3. Hackathons Section (Fremen Realm Band) */}
       <Realm name="fremen" id="hackathons" className="py-section border-b border-line">

@@ -39,7 +39,8 @@ function CvHeading({ realm, children }: { realm: RealmName; children: React.Reac
 }
 
 export default function CvPage() {
-  const visibleProjects = getProjects({ visibility: 'production' });
+  // Featured projects only, so the CV stays within two A4 pages; /work lists everything.
+  const visibleProjects = getProjects({ visibility: 'production' }).filter((p) => p.featured);
   const contactLinks = [
     { href: `mailto:${profile.contact.email}`, label: profile.contact.email },
     { href: profile.contact.whatsapp, label: cv.whatsapp },

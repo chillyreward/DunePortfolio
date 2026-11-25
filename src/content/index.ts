@@ -11,3 +11,4 @@ export * from './work';
 export * from './about';
 export * from './contact';
 export * from './cv';
+export * from './now';

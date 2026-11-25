@@ -1,178 +1,99 @@
-# Lenny Kidavi — Personal Portfolio
+# Lenny Kidavi — portfolio
 
-> Personal portfolio and engineering showcase for **Lenny Kidavi**, an independent software developer and Computer Science student at the Catholic University of Eastern Africa (CUEA) in Nairobi, Kenya.
+The personal site of **Lenny Kidavi**: Computer Science student at CUEA in Nairobi, independent developer who designs and builds products end to end, and hackathon winner working toward machine learning engineering.
 
-The portfolio is designed around the visual language and thematic cosmology of **Frank Herbert's Dune**, featuring a multi-realm chromatic architecture, high-contrast typography, strict accessibility compliance (WCAG 2.1 AA), and zero-compromise static performance.
+**Live:** [lennydev.vercel.app](https://lennydev.vercel.app) · [CV](https://lennydev.vercel.app/cv) · [GitHub profile](https://github.com/chillyreward)
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/home-dark.jpg">
+  <img src="docs/readme/home.jpg" alt="Homepage: the KIDAVI wordmark across a monochrome portrait">
+</picture>
 
-## The Realm System
+## What's on it
 
-The website is structured as a desert world traversing four canonical realms, with each section belonging to a specific House or culture from Frank Herbert's universe:
+| Section | Projects |
+|---|---|
+| **Products and experiments** | [Saka](https://lennydev.vercel.app/work/saka) (local services marketplace, founder) · [SmartChama](https://lennydev.vercel.app/work/smart-chama) (chama savings, hackathon winner, becoming Akibora) · [Dogear](https://lennydev.vercel.app/work/dogear) (Spotify shuffle that remembers your place) · [Gikuyu Translator](https://lennydev.vercel.app/work/gikuyu-translator) |
+| **Client work** | [Allenet Bakers](https://lennydev.vercel.app/work/allenet-bakers) (rebrand and website) · [NeuroGrowth](https://lennydev.vercel.app/work/neuro-growth) · [Oppolia Woodworths Kenya](https://lennydev.vercel.app/work/oppolia) · [Sucre Bushworks](https://lennydev.vercel.app/work/sucre-bushworks) |
+| **Currently building** | Saka for Android · Akibora redesign · a property advisory web app · a 3D interior design tool |
+| **Hackathons** | 1st place, Red, White & Build US–Kenya Hackathon (U.S. Embassy Kenya, Feb 2026) · 2nd place, Beorchild |
 
-| Realm | Used On | Concept | Visual Treatment |
-|---|---|---|---|
-| **Arrakis** | Homepage hero, about teaser, contact, footer | The desert world where all journeys begin | Base warm sand (`#D9CBB0`), deep shadow typography (`#231D14`), Ibad blue accent (`#1E45C8`). |
-| **Fremen** | Hackathons (home section & about page) | High-pressure innovation from minimal resources | Stillsuit grey background (`#2A2D2E`), sand gold glyphs (`#DAA520`), bone ink. |
-| **Atreides** | Selected work & case studies | Formal discipline, green waters, hawk lineage | Deep forest slate background (`#141C18`), hawk gold markers (`#C5A059`), sage ink. |
-| **Corrino** | Curriculum Vitae (`/cv`) | Imperial archives, formal pedigree | Imperial parchment (`#F5F0E6`), regal violet-slate ink (`#1C1824`), imperial gold (`#A67608`). |
+Each project has a case study at `/work/<slug>` with its story, role, stack and screenshots. The CV at `/cv` is rendered from the same content and exported as a two-page PDF.
 
-### Modes
-- **Arrakis (Light Mode)**: Standard daylight desert atmosphere.
-- **Giedi Prime (Dark Mode)**: The black sun of House Harkonnen. Monochrome, stark contrast, sharp silhouettes.
+## Design
 
----
+An original design system inspired by Frank Herbert's *Dune*: one desert, four realms, and a night mode.
 
-## Tech Stack
+| Realm | Where | Look |
+|---|---|---|
+| **Arrakis** | Hero, about, contact, currently building, footer | Sand `#D9CBB0`, shadow-brown ink, Ibad-blue accent |
+| **Atreides** | Own products and experiments | Deep forest slate `#141C18`, hawk-gold marker |
+| **Corrino** | Client work, CV | Imperial parchment `#F5F0E6`, violet-slate ink, imperial gold |
+| **Fremen** | Hackathons | Stillsuit grey `#2A2D2E`, sand-gold marker |
 
-- **Framework**: Next.js 14.2 (App Router, React 18, React Server Components & Server Actions)
-- **Language**: TypeScript (strict mode, zero implicit `any`)
-- **Styling**: Tailwind CSS v3.4, custom CSS variables generated from typed tokens
-- **Typography**: Archivo (Google Fonts variable font locally optimized via `@next/font/local` and static TTF subsetting for OG generation)
-- **Validation**: Zod v3 schemas for all content models
-- **Testing & QA**: Playwright, `@axe-core/playwright` (WCAG 2.1 AA), Lighthouse CLI
-- **Security**: Content Security Policy (CSP), HTTP Strict Transport Security (HSTS), X-Frame-Options DENY, honeypot & time-trap anti-bot defenses
-- **Deployment**: Vercel Edge Network, Resend (email delivery), Upstash Redis (rate limiting)
+- **Modes:** Arrakis (light, default) and Giedi Prime (dark, pure black and white). The toggle reveals the new mode as a growing circle.
+- **One typeface:** Archivo, using its width axis for the monumental `KIDAVI` wordmark.
+- **Motion, kept small:** a heat-haze reveal on the hero, hero depth on scroll, a realm compass in the header, `Ctrl+K` search. All of it respects `prefers-reduced-motion`.
+- **Glyphs are original geometric SVGs.** No film stills, logos or house crests. Epigraphs are short, attributed Frank Herbert quotes.
 
----
+## Stack
 
-## Project Structure
+- Next.js 14 (App Router, Server Components, Server Actions), React 18, TypeScript (strict)
+- Tailwind CSS 3 with CSS variables generated from typed tokens (`src/design/tokens.ts`)
+- Zod schemas for every content file
+- Contact form: Resend for email, Upstash Redis for rate limiting, honeypot and time-trap spam checks
+- Playwright end-to-end tests and axe accessibility checks
+- Vercel (Analytics and Speed Insights), deployed from `main`
 
-```
-├── assets/                    # Static source fonts (Archivo TTF subsets & licenses)
-├── docs/                      # Project brief, reports, assets inventory
-│   └── portfolio/
-│       ├── 00-brief.md        # Single source of truth for design, content & rules
-│       └── reports/           # Build & launch run logs, Lighthouse reports
-├── public/                    # Static public assets (images, documents, icons)
-│   ├── documents/             # lenny-kidavi-cv.pdf
-│   └── images/                # Optimized WebP assets (portrait, projects, hackathons)
-├── scripts/                   # Build-time verification & generation scripts
-│   ├── build-tokens.ts        # Generates CSS variables from TypeScript design tokens
-│   ├── check-contrast.ts      # Verifies WCAG AA/AAA contrast ratios for all tokens
-│   ├── build-image-manifest.ts# Generates type-safe image dimension manifest
-│   ├── content-check.ts       # Validates all content, epigraphs, and assets
-│   ├── build-cv-pdf.ts        # Automated headless Chromium print-to-PDF generator
-│   └── check-cv-pdf.ts        # PDF freshness & ATS text extraction verifier
-├── src/
-│   ├── app/                   # Next.js App Router pages, metadata & API/action routes
-│   │   ├── actions/           # Contact form Server Action (sendContact)
-│   │   ├── cv/                # ATS-friendly print/web CV
-│   │   ├── work/              # Project gallery and dynamic case studies
-│   │   └── not-found.tsx      # Branded Dune desert 404 page
-│   ├── components/            # UI components (atoms, layout, realms, work, contact)
-│   ├── content/               # Typed content source files (profile, projects, hackathons)
-│   ├── design/                # Color tokens and realm definitions
-│   └── lib/                   # Utility helpers (cn, env, nav, og)
-└── tests/                     # Playwright automated test suites
-```
+## Run it
 
----
+Needs Node 20.
 
-## Local Development
-
-### Prerequisites
-- Node.js 18.17+ or 20.x
-- npm 9+
-
-### Installation
 ```bash
-# Clone the repository
-git clone https://github.com/chillyreward/lenny-portfolio.git
-cd lenny-portfolio
-
-# Install dependencies
-npm install
+git clone https://github.com/chillyreward/DunePortfolio.git
+cd DunePortfolio
+npm ci
+cp .env.example .env.local
+npm run dev            # http://localhost:3000
 ```
 
-### Running Locally
-```bash
-# Start development server on localhost:3000
-npm run dev
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds tokens, checks contrast and builds the image manifest, then `next build` |
+| `npm run content:check` | Lists open `TODO(lenny)` items and missing images |
+| `npm run cv:pdf` | Builds, starts the site and prints `/cv` to `public/documents/lenny-kidavi-cv.pdf` |
+| `npm run cv:check` | Checks the PDF is at most two pages and contains the right facts |
+| `npm run test:e2e` | Playwright tests (content, navigation, realms, contact, accessibility) |
+| `npx tsc --noEmit` · `npm run lint` | Type check and lint |
 
-# Or build and run production server locally on port 3400
-npm run build
-npm run start -- -p 3400
-```
+### Environment variables
 
-### Prebuild Gates & Quality Assurance
-The project enforces strict automated prebuild validation:
-```bash
-# Rebuild CSS tokens from TypeScript definitions
-npm run tokens:build
+| Variable | Needed | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical URL, e.g. `https://lennydev.vercel.app` |
+| `RESEND_API_KEY` | Production | Sends contact form messages |
+| `CONTACT_TO` | Yes | Inbox for messages (`lennykidavik@gmail.com`) |
+| `CONTACT_FROM` | Yes | Sender, e.g. `Lenny Kidavi Portfolio <onboarding@resend.dev>` |
+| `CONTACT_DRY_RUN` | Dev and tests | `1` logs messages instead of sending |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional | Rate limiting; skipped if unset |
 
-# Verify all color contrast combinations against WCAG 2.1 AA/AAA
-npm run tokens:contrast
+## Editing content
 
-# Build image dimension manifest for Next.js layout stability
-npm run images:manifest
+All copy lives in `src/content/`, never in components:
 
-# Validate all content files, schemas, and TODO items
-npm run content:check
+| File | What |
+|---|---|
+| `profile.ts` | Bio, contact links, education, portraits |
+| `projects.ts` | Every project: summary, story, role, stack, links, screenshots, `publish` and `featured` flags |
+| `now.ts` | The "Currently building" list |
+| `home.ts` | Which projects show on the homepage, in order |
+| `hackathons.ts` | Hackathons, teams, prizes, photos |
+| `skills.ts`, `cv.ts`, `epigraphs.ts` | Skills, CV text, Dune quotes |
 
-# Run TypeScript static type checking
-npx tsc --noEmit
+To add a project: put screenshots in `public/images/projects/<slug>/` (`cover.webp`, `capture-desktop.webp`, `capture-mobile.webp`), add the slug to `ProjectSlugSchema` in `schema.ts`, add the entry to `projects.ts`, run `npm run images:manifest`, then rebuild the CV with `npm run cv:pdf`.
 
-# Run ESLint
-npm run lint
+**Rule:** never invent facts, metrics, dates, awards or testimonials. Unknown values stay `null` with a `// TODO(lenny)` note. The full brief is in [`docs/portfolio/00-brief.md`](docs/portfolio/00-brief.md).
 
-# Run Playwright E2E and Axe-core accessibility test suites
-npm run test:e2e
-```
+## Credits
 
-### CV Generation
-The PDF version of the CV (`public/documents/lenny-kidavi-cv.pdf`) is compiled directly from the `/cv` route using Playwright print-to-PDF:
-```bash
-# Recompile production build and export PDF
-npm run cv:pdf
-
-# Verify PDF page budget (<= 2 pages) and ATS text readability
-npm run cv:check
-```
-
----
-
-## Content Authoring Guide
-
-All content is strictly decoupled from presentation components and lives in typed TypeScript files within `src/content/`:
-
-1. **`src/content/profile.ts`**:
-   Bio, contact links, education credentials, location, and portrait references.
-2. **`src/content/projects.ts`**:
-   Projects array. Each project includes title, slug, type (`product` | `client` | `experiment`), role, timeline, stack, metrics, live URLs, and case study narrative.
-3. **`src/content/hackathons.ts`**:
-   Competition history, award placement, team members, prize metadata, and event photos.
-4. **`src/content/skills.ts`**:
-   Skill groupings: Core Engineering, Tools & Infrastructure, and Focus Areas.
-5. **`src/content/epigraphs.ts`**:
-   Frank Herbert novel quotes and chapter headings manually typed by Lenny. Unknown quotes stay `null` with `// TODO(lenny)`.
-
-> **Content Rule**: Never invent facts, metrics, awards, dates, or testimonials. Any unknown value must remain `null` with an accompanying `// TODO(lenny)` annotation.
-
----
-
-## Environment Variables
-
-Copy `.env.example` to `.env.local` for local execution:
-
-| Variable | Description | Required? | Default / Notes |
-|---|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical public URL used for SEO, sitemap, OpenGraph metadata | Optional | Defaults to `https://lennydev.vercel.app` |
-| `RESEND_API_KEY` | Resend API key for delivering contact form submissions | Optional (in dev) | If unset, contact action logs to console in development |
-| `CONTACT_NOTIFICATION_EMAIL` | Destination email address for received contact messages | Optional | Defaults to `lennykidavik@gmail.com` |
-| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST URL for distributed contact rate limiting | Optional | If unset, rate limiting is skipped gracefully |
-| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST Token | Optional | Paired with `UPSTASH_REDIS_REST_URL` |
-
----
-
-## Frank Herbert Attribution & Canon Notice
-
-- All epigraphs, chapter fragments, and quotes belong to **Frank Herbert** and are drawn exclusively from his original six novels (*Dune*, *Dune Messiah*, *Children of Dune*, *God Emperor of Dune*, *Heretics of Dune*, *Chapterhouse: Dune*).
-- No Brian Herbert / Kevin J. Anderson concepts or terminology are used.
-- All visual emblems and House glyphs (Arrakis Sun, Fremen Crysknife, Atreides Hawk, Corrino Crown, Harkonnen Black Sun) are **original geometric SVG vector art** designed for this portfolio. No movie logos, trademarks, or film crests are used.
-
----
-
-## License
-
-Code is licensed under the [MIT License](LICENSE). Content, personal photographs, and case study narratives copyright © Lenny Kidavi.
+Design and code by Lenny Kidavi. *Dune* quotes © the Frank Herbert estate, used as short attributed epigraphs. Photos and case study text © Lenny Kidavi.

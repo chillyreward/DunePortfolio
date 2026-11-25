@@ -23,6 +23,8 @@ const rawProjects: Project[] = [
     story: [
       "Chamas run on trust, but most still track contributions, loans and Merry-Go-Round turns in notebooks and WhatsApp threads, so it's hard for members to see where the money is. My team and I built SmartChama to make that automatic and visible: M-Pesa contributions are tracked as they come in, internal loans and rotation schedules are managed in one place, and a Solidity smart-contract layer records the group's rules so no single person can quietly change them.",
       "The hardest part was the M-Pesa integration. The API is difficult to work with, but we got it working: members now pay with an M-Pesa STK push, and their contributions show up in the group's records as they happen.",
+      // Confirmed by Lenny 2026-11-23: renaming to Akibora, full front-end redesign, one database for web and app.
+      "SmartChama is now becoming Akibora. I'm redesigning the web and mobile apps from scratch, keeping the green brand and the original wallet logo, and moving both onto one shared database so everything works the same on the phone and the web.",
     ],
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Solidity', 'Ethereum'], // TODO(lenny): confirm full tech stack
     team: ['Lenny Kidavi', 'Rachael', 'Shilla', 'Nanjoli'],
@@ -39,45 +41,185 @@ const rawProjects: Project[] = [
   {
     slug: 'saka',
     title: 'Saka',
-    tagline: 'Local trades and service discovery marketplace in Nairobi.',
+    tagline: 'Find trusted local professionals and businesses near you, starting in Nairobi.',
     type: 'product',
     role: 'Main founder and full-stack developer', // Wording confirmed by Lenny 2026-10-04
     year: 2025, // TODO(lenny): confirm start year
-    liveUrl: 'https://sakahapa.vercel.app',
+    liveUrl: 'https://sakahapa.app', // Domain bought and connected Nov 2026
     repoUrl: null, // Private repository
     summary:
-      'Inquiry-first marketplace connecting Nairobi households with verified local plumbers, electricians, and mechanics, with zero commission and direct M-Pesa payments.',
+      'Inquiry-first marketplace connecting Nairobi customers with verified tradespeople, service providers and businesses, with zero commission and direct M-Pesa payments.',
     highlights: [
-      'Directory of verified local trades in Nairobi',
-      'Inquiry-first flow with direct communication via WhatsApp and phone',
-      'Zero-commission structure with direct peer-to-peer M-Pesa payouts',
+      'Verified professionals and businesses, checked by an admin before they appear',
+      'Inquiry-first flow: chat, get a quote, accept it, pay the provider directly with M-Pesa',
+      'Zero commission, and no invented reviews or counts: ratings come only from real completed jobs',
+      'Lightweight Android app (about 1–2 MB) on the same database as the website',
     ],
-    // Story approved by Lenny 2026-10-04.
+    // Paragraphs 1–2 approved by Lenny 2026-10-04; paragraph 3 from Nov 2026 updates (DB rebuild, soft launch, Android app).
     story: [
-      "Finding a plumber, electrician or mechanic you can trust in Nairobi usually means asking around. Saka is a marketplace for finding verified local tradespeople near you, starting in Nairobi. It's inquiry-first: you message a pro directly, agree on the job, and pay them straight through M-Pesa. Saka takes no commission. I'm the main founder, and we're a team of five.",
-      "The hardest part is finding the right people: identifying skilled tradespeople and checking them before we approve them on Saka, because the marketplace is only as good as the pros listed on it.",
+      "Finding a plumber, electrician, salon or mechanic you can trust in Nairobi usually means asking around. Saka is a marketplace for finding verified local professionals and businesses near you, starting in Nairobi. It's inquiry-first: you message a provider directly, agree on the job, and pay them straight through M-Pesa. Saka takes no commission. I'm the main founder, and we're a team of five.",
+      "The hardest part is finding the right people: identifying skilled providers and checking them before we approve them on Saka, because the marketplace is only as good as the people listed on it.",
+      "In November 2026 I rebuilt the database from scratch so the trust rules live in Postgres itself: nobody can verify themselves or edit their own ratings, and a job can only be reviewed after it's done. We moved to free OpenStreetMap maps, connected sakahapa.app, and started a soft launch that onboards professionals first. I'm now building the Android app, a tiny shell around the website so it fits on phones with little storage.",
     ],
     stack: [
       'Next.js 14',
-      'Supabase',
+      'TypeScript',
+      'Supabase (Postgres, PostGIS, RLS, Realtime)',
       'Cloudinary',
-      'Google Maps',
+      'MapLibre + OpenFreeMap',
       'Zustand',
       'TanStack Query',
       'next-pwa',
+      'Web Push',
       'Upstash Redis',
+      'Android (Trusted Web Activity)',
       'Vercel',
     ],
-    team: ['Lenny Kidavi', 'Team of five'], // TODO(lenny): add teammate names if desired
-    cover: img('/images/projects/saka/cover.webp', 'Saka service discovery marketplace'),
+    team: ['Lenny Kidavi', 'Sally Wambui', 'Trevor', 'Gabriel', 'Neville'],
+    cover: img('/images/projects/saka/cover.webp', 'Saka homepage: Find someone good, close to home'),
     gallery: [
-      img('/images/projects/saka/capture-desktop.webp', 'Saka desktop search interface'),
-      img('/images/projects/saka/capture-mobile.webp', 'Saka mobile discovery view'),
-      img('/images/projects/saka/capture-desktop-full.webp', 'Saka full marketplace directory'),
+      img('/images/projects/saka/capture-desktop.webp', 'Saka homepage on desktop, with search by service and estate'),
+      img('/images/projects/saka/capture-mobile.webp', 'Saka homepage on a phone'),
+      img('/images/projects/saka/capture-desktop-full.webp', 'Saka full homepage: how it works, joining as a pro, and what Saka promises'),
     ],
     featured: true,
     publish: true,
     permission: true,
+  },
+  {
+    slug: 'dogear',
+    title: 'Dogear',
+    tagline: 'Leave a Spotify playlist, come back, and pick up on the same song at the same second.',
+    type: 'experiment',
+    role: 'Designer and developer',
+    year: 2026,
+    liveUrl: 'https://dogear-nine.vercel.app',
+    repoUrl: null, // Private repository
+    summary:
+      'A companion app for Spotify that shuffles each playlist once, remembers exactly where you stopped, and resumes there, with listening insights and skip tracking.',
+    highlights: [
+      "Fixed shuffle per playlist that spreads each artist's songs out evenly",
+      'Bookmarks your track and second; resumes there even after you switch playlists',
+      'Listening insights: hours listened, top tracks and artists, recent history',
+      'Spots songs you keep skipping and offers to move them to the end',
+      'Installable on your phone as an app',
+    ],
+    story: [
+      "Spotify forgets where you were. Switch to another playlist and come back, and it throws away your shuffle and starts a new one, so on a big playlist you keep hearing the same popular songs and never reach the rest. I built Dogear to fix that for myself: it shuffles each playlist once, writes that order into a private copy of the playlist, and keeps a bookmark of the exact song and second you stopped at.",
+      "The interesting parts were under the hood. The shuffle is seeded, so it's reproducible and testable, and it spreads artists out evenly. A background poller checks what's playing every 20 seconds to move the bookmark forward, and Postgres row locks make sure two pollers never handle the same person at once. Spotify's player API doesn't update instantly, so resuming double-checks the track before it plays. Refresh tokens are encrypted, and every table sits behind row-level security.",
+      "Spotify only allows apps in development mode to have five users, so Dogear is a personal tool for me and a few friends for now.",
+    ],
+    stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Supabase (Postgres, Cron)', 'Spotify Web API', 'Vitest', 'Vercel'],
+    team: null,
+    cover: img('/images/projects/dogear/cover.webp', 'Dogear landing page: Leave the playlist. Keep your place.'),
+    gallery: [
+      img('/images/projects/dogear/capture-desktop.webp', 'Dogear landing page on desktop, with the progress strip showing the bookmark'),
+      img('/images/projects/dogear/capture-mobile.webp', 'Dogear landing page on a phone'),
+    ],
+    featured: true,
+    publish: true,
+    permission: true,
+  },
+  {
+    slug: 'gikuyu-translator',
+    title: 'Gikuyu Translator',
+    tagline: 'AI translation from English and Kiswahili into Gikuyu.',
+    type: 'experiment',
+    role: 'Full-stack developer', // Confirmed by Lenny 2026-10-04
+    credit: "Built by my team and me; now part of NeuroGrowth's product line.", // Confirmed by Lenny 2026-10-04
+    year: 2026, // Confirmed by Lenny 2026-10-04
+    liveUrl: 'https://gikuyu-translate.vercel.app',
+    repoUrl: 'https://github.com/chillyreward/New-translator',
+    summary:
+      // From the live site (gikuyu-translate.vercel.app), checked 2026-10-04.
+      'AI translation from English and Kiswahili into Gikuyu, designed for learners, families and communities preserving the language.',
+    highlights: [
+      'Bilingual source translation into Gikuyu',
+      'Phrasebook and translation history',
+      'Spoken Gikuyu output (text-to-speech)', // Live: confirmed by Lenny 2026-10-04
+    ],
+    // Story approved by Lenny 2026-10-04.
+    story: [
+      "Gikuyu Translator translates English and Kiswahili into Gikuyu, and it's designed for learners, families and communities preserving the language. Translation runs on the Gemini API, and ElevenLabs reads the result aloud so you can hear how it sounds. A phrasebook and history keep useful translations close at hand. My team and I built it, and it's now part of NeuroGrowth's product line.",
+      "The hardest part was finding the right API: one that could actually handle Gikuyu well enough to be useful.",
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API', 'ElevenLabs API'], // Engine and live TTS confirmed by Lenny 2026-10-04
+    team: null,
+    cover: img('/images/projects/gikuyu-translator/cover.webp', 'Gikuyu Translator AI translation interface'),
+    gallery: [
+      img('/images/projects/gikuyu-translator/capture-desktop.webp', 'Gikuyu Translator desktop screen'),
+      img('/images/projects/gikuyu-translator/capture-mobile.webp', 'Gikuyu Translator mobile view'),
+      img('/images/projects/gikuyu-translator/capture-desktop-full.webp', 'Gikuyu Translator full landing page'),
+    ],
+    featured: false,
+    publish: true,
+    permission: true,
+  },
+  {
+    slug: 'neuro-growth',
+    title: 'NeuroGrowth',
+    tagline: 'AI engineering studio in Nairobi.', // Lenny, PROMPT 13 reference facts
+    type: 'client', // Confirmed by Lenny 2026-10-04
+    role: 'Marketing Engineering', // Confirmed by Lenny 2026-10-04
+    contributions: ['Led the full website upgrade'], // Confirmed by Lenny 2026-10-04
+    year: 2026, // Confirmed by Lenny 2026-10-04
+    liveUrl: 'https://www.neurogrowthtech.com', // Confirmed by Lenny 2026-09-27
+    repoUrl: 'https://github.com/Neuro-growth/neurogrowthwebsite', // Lenny, PROMPT 13 reference facts
+    summary:
+      'AI engineering studio in Nairobi building automation, chatbots and prediction systems for African businesses.', // Lenny, PROMPT 13 reference facts
+    highlights: [],
+    // Story approved by Lenny 2026-10-04.
+    story: [
+      "NeuroGrowth Tech is an AI engineering studio in Nairobi that builds automation, chatbots and prediction systems for African businesses. I'm on the team in Marketing Engineering, and I led the full upgrade of the company website.",
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], // Confirmed by Lenny 2026-10-04
+    team: null,
+    cover: img('/images/projects/neuro-growth/cover.webp', 'NeuroGrowth Tech homepage: Intelligent systems for ambitious African businesses'), // Lenny's own screenshot from _inbox
+    gallery: [],
+    featured: true, // Confirmed by Lenny 2026-10-04
+    publish: true, // Confirmed by Lenny 2026-10-04: show now, even before the screenshot
+    permission: true, // Confirmed by Lenny 2026-10-04
+  },
+  {
+    slug: 'allenet-bakers',
+    title: 'Allenet Bakers',
+    tagline: 'Custom cakes in Ongata Rongai: browse, see real prices, build your cake, order on WhatsApp.',
+    type: 'client',
+    role: 'Brand and web designer, developer',
+    contributions: [
+      'Redrew the logo and built the brand system around it',
+      'Designed and built the website from scratch',
+      'Turned the owner\'s per-kg prices into a price list, a cake builder and a printable price sheet',
+    ],
+    year: 2026,
+    liveUrl: 'https://allenetbakers.vercel.app', // TODO(lenny): switch to https://allenetbakers.com once the domain is connected in Vercel
+    repoUrl: null, // Private repository
+    summary:
+      'A full rebrand and website for a family custom-cake bakery: a gallery of real cakes, an honest price list, and a cake builder that sends the order straight to WhatsApp.',
+    highlights: [
+      'Cake builder with a live price estimate and a drawing of the cake that builds itself as you choose',
+      'Price list from the owner\'s own per-kg prices, also exported as a WhatsApp image and a PDF',
+      'Gallery of real cakes from the bakery, grouped by occasion',
+      'Orders go to the bakery\'s WhatsApp as a ready-written message with an order reference',
+      'Fully static: no database, no login, nothing to maintain',
+    ],
+    story: [
+      "Allenet Bakers is my mum's custom-cake bakery in Ongata Rongai. Almost every order came through WhatsApp and word of mouth, the social pages were out of date, and customers had to ask for every price. I did the whole rebrand: redrew the logo of the lady holding a cake, built a blush-and-chocolate brand around it, and designed and built the website.",
+      "The site does three things well. It shows real cakes she has baked, it shows real prices, and it lets you build your cake step by step (flavour, size, finish, extras) while a drawing of the cake builds itself and the estimate adds up. When you're happy, the order opens in WhatsApp, already written out, with a reference number.",
+      "My first version had a database and an admin inbox. I threw it away, because orders already live in WhatsApp and a small bakery shouldn't have to run a backend. The new site is completely static, and every price lives in one file, so changing a price updates the price list, the builder and the FAQ at once.",
+    ],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Vitest', 'Playwright', 'Vercel'],
+    team: null,
+    cover: img('/images/projects/allenet-bakers/cover.webp', 'Allenet Bakers homepage: Cakes baked for the days you\'ll remember'),
+    gallery: [
+      img('/images/projects/allenet-bakers/order-desktop.webp', 'Allenet Bakers cake builder: choose a flavour, with a live estimate and the cake drawing'),
+      img('/images/projects/allenet-bakers/capture-mobile.webp', 'Allenet Bakers homepage on a phone'),
+      img('/images/projects/allenet-bakers/prices-desktop.webp', 'Allenet Bakers price list'),
+      img('/images/projects/allenet-bakers/capture-desktop-full.webp', 'Allenet Bakers full homepage, with real cakes from the kitchen'),
+    ],
+    featured: true,
+    publish: true,
+    permission: true, // Lenny's mother's bakery; Lenny asked for it to be added 2026-11-26
   },
   {
     slug: 'oppolia',
@@ -142,86 +284,6 @@ const rawProjects: Project[] = [
     featured: false,
     publish: true,
     permission: true, // Confirmed by Lenny 2026-09-27
-  },
-  {
-    slug: 'gikuyu-translator',
-    title: 'Gikuyu Translator',
-    tagline: 'AI translation from English and Kiswahili into Gikuyu.',
-    type: 'experiment',
-    role: 'Full-stack developer', // Confirmed by Lenny 2026-10-04
-    credit: "Built by my team and me; now part of NeuroGrowth's product line.", // Confirmed by Lenny 2026-10-04
-    year: 2026, // Confirmed by Lenny 2026-10-04
-    liveUrl: 'https://gikuyu-translate.vercel.app',
-    repoUrl: 'https://github.com/chillyreward/New-translator',
-    summary:
-      // From the live site (gikuyu-translate.vercel.app), checked 2026-10-04.
-      'AI translation from English and Kiswahili into Gikuyu, designed for learners, families and communities preserving the language.',
-    highlights: [
-      'Bilingual source translation into Gikuyu',
-      'Phrasebook and translation history',
-      'Spoken Gikuyu output (text-to-speech)', // Live: confirmed by Lenny 2026-10-04
-    ],
-    // Story approved by Lenny 2026-10-04.
-    story: [
-      "Gikuyu Translator translates English and Kiswahili into Gikuyu, and it's designed for learners, families and communities preserving the language. Translation runs on the Gemini API, and ElevenLabs reads the result aloud so you can hear how it sounds. A phrasebook and history keep useful translations close at hand. My team and I built it, and it's now part of NeuroGrowth's product line.",
-      "The hardest part was finding the right API: one that could actually handle Gikuyu well enough to be useful.",
-    ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API', 'ElevenLabs API'], // Engine and live TTS confirmed by Lenny 2026-10-04
-    team: null,
-    cover: img('/images/projects/gikuyu-translator/cover.webp', 'Gikuyu Translator AI translation interface'),
-    gallery: [
-      img('/images/projects/gikuyu-translator/capture-desktop.webp', 'Gikuyu Translator desktop screen'),
-      img('/images/projects/gikuyu-translator/capture-mobile.webp', 'Gikuyu Translator mobile view'),
-      img('/images/projects/gikuyu-translator/capture-desktop-full.webp', 'Gikuyu Translator full landing page'),
-    ],
-    featured: false,
-    publish: true,
-    permission: true,
-  },
-  {
-    slug: 'neuro-growth',
-    title: 'NeuroGrowth',
-    tagline: 'AI engineering studio in Nairobi.', // Lenny, PROMPT 13 reference facts
-    type: 'client', // Confirmed by Lenny 2026-10-04
-    role: 'Marketing Engineering', // Confirmed by Lenny 2026-10-04
-    contributions: ['Led the full website upgrade'], // Confirmed by Lenny 2026-10-04
-    year: 2026, // Confirmed by Lenny 2026-10-04
-    liveUrl: 'https://www.neurogrowthtech.com', // Confirmed by Lenny 2026-09-27
-    repoUrl: 'https://github.com/Neuro-growth/neurogrowthwebsite', // Lenny, PROMPT 13 reference facts
-    summary:
-      'AI engineering studio in Nairobi building automation, chatbots and prediction systems for African businesses.', // Lenny, PROMPT 13 reference facts
-    highlights: [],
-    // Story approved by Lenny 2026-10-04.
-    story: [
-      "NeuroGrowth Tech is an AI engineering studio in Nairobi that builds automation, chatbots and prediction systems for African businesses. I'm on the team in Marketing Engineering, and I led the full upgrade of the company website.",
-    ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], // Confirmed by Lenny 2026-10-04
-    team: null,
-    cover: null, // TODO(lenny): real screenshot (neurogrowthtech.com is blocked from the cloud environment)
-    gallery: [],
-    featured: true, // Confirmed by Lenny 2026-10-04
-    publish: true, // Confirmed by Lenny 2026-10-04: show now, even before the screenshot
-    permission: true, // Confirmed by Lenny 2026-10-04
-  },
-  {
-    slug: 'allenet-bakers',
-    title: 'Allenet Bakers',
-    tagline: 'Commercial bakery web presence and ordering.',
-    type: 'client',
-    role: null, // TODO(lenny): role
-    year: null, // TODO(lenny): year
-    liveUrl: null, // TODO(lenny): live URL once launched (allenetbakers.com?)
-    repoUrl: null,
-    summary: 'Web platform for Allenet Bakers commercial bakery.',
-    highlights: [],
-    story: null, // TODO(lenny): add case study story paragraphs
-    stack: [], // TODO(lenny): tech stack
-    team: null,
-    cover: img('/images/portrait/portrait.webp', 'Allenet Bakers placeholder'),
-    gallery: [],
-    featured: false,
-    publish: false, // TODO(lenny): publish after official launch only
-    permission: false,
   },
 ];
 

@@ -4,6 +4,7 @@ import { Container } from '@/components/ui/Container';
 import { Realm } from '@/components/realm/Realm';
 import { RealmMarker } from '@/components/realm/RealmMarker';
 import { ProjectRow } from '@/components/work/ProjectRow';
+import { NowBuilding } from '@/components/work/NowBuilding';
 import { getProjects, realmFor } from '@/content/projects';
 import { workContent } from '@/content/work';
 
@@ -41,6 +42,8 @@ export default function WorkPage() {
           </Container>
         </Realm>
       ))}
+
+      <NowBuilding className="py-section border-t border-line" />
     </>
   );
 }

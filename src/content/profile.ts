@@ -10,7 +10,8 @@ const rawProfile: Profile = {
   bio: [
     "I study Computer Science at CUEA in Nairobi. I design and build products end to end, and I'm working toward machine learning engineering.",
     'In February 2026 my team won the Red, White & Build US–Kenya Hackathon with SmartChama.',
-    "I'm the main founder of Saka, a marketplace for finding local tradespeople in Nairobi, and I build websites for clients.",
+    "I'm the main founder of Saka, a marketplace for finding trusted local professionals and businesses in Nairobi, and I design and build websites for clients, most recently a full rebrand and site for Allenet Bakers.",
+    "I also build tools I want to use myself, like Dogear, which remembers where you stopped in every Spotify playlist.",
     "I'm also on the team at NeuroGrowth Tech, an AI engineering studio in Nairobi, where I led the full website upgrade.",
   ],
   bioStatus: 'approved', // Approved by Lenny 2026-10-04

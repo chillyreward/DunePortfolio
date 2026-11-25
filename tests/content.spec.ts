@@ -14,7 +14,10 @@ test.describe('Content Accuracy & Invariant Assertions', () => {
     // Prohibited stale / inaccurate claims
     await expect(body).not.toContainText('AI Engineer');
     await expect(body).not.toContainText('Talent Discovery');
-    await expect(body).not.toContainText('Allenet');
+    // Allenet Bakers launched Nov 2026; Dogear added Nov 2026.
+    await expect(body).toContainText('Allenet Bakers');
+    await expect(body).toContainText('Dogear');
+    await expect(body).toContainText('Currently building');
   });
 
   test('about page contains education, hackathon credentials, and skills', async ({ page }) => {
@@ -34,7 +37,8 @@ test.describe('Content Accuracy & Invariant Assertions', () => {
     await expect(body).toContainText('lennykidavik@gmail.com');
     await expect(body).toContainText('SmartChama');
     await expect(body).toContainText('Saka');
-    await expect(body).not.toContainText('Allenet');
+    await expect(body).toContainText('Allenet Bakers');
+    await expect(body).toContainText('Dogear');
     // NeuroGrowth: published with Lenny's approval 2026-10-04.
     await expect(body).toContainText('NeuroGrowth');
   });

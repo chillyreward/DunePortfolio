@@ -22,8 +22,9 @@ export const cv = {
       period: '2025 – present',
       points: [
         'Built SmartChama with a team of four: digital savings and loan management for chamas, with a Solidity/Ethereum smart-contract layer. Winner of Red, White & Build 2026.',
-        'Main founder of Saka, a team of five building a marketplace for finding verified local tradespeople in Nairobi.',
-        'Built client websites for Oppolia Woodworths Kenya and Sucre Bushworks.',
+        'Main founder of Saka, a team of five building a marketplace for verified local professionals and businesses in Nairobi: rebuilt its database with trust rules enforced in Postgres, launched sakahapa.app, and building its Android app.',
+        'Built Dogear, a Spotify companion that keeps a fixed shuffle per playlist and resumes at the exact song and second.',
+        'Client work: full rebrand and website for Allenet Bakers; websites for Oppolia Woodworths Kenya and Sucre Bushworks; led the NeuroGrowth Tech website upgrade.',
       ],
     },
   ],

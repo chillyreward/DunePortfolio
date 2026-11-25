@@ -61,6 +61,60 @@ export const images = {
     "height": 1402,
     "aspectRatio": 0.8003
   },
+  "/images/projects/allenet-bakers/capture-desktop-full.webp": {
+    "path": "/images/projects/allenet-bakers/capture-desktop-full.webp",
+    "width": 1440,
+    "height": 5249,
+    "aspectRatio": 0.2743
+  },
+  "/images/projects/allenet-bakers/capture-desktop.webp": {
+    "path": "/images/projects/allenet-bakers/capture-desktop.webp",
+    "width": 2400,
+    "height": 1500,
+    "aspectRatio": 1.6
+  },
+  "/images/projects/allenet-bakers/capture-mobile.webp": {
+    "path": "/images/projects/allenet-bakers/capture-mobile.webp",
+    "width": 1109,
+    "height": 2400,
+    "aspectRatio": 0.4621
+  },
+  "/images/projects/allenet-bakers/cover.webp": {
+    "path": "/images/projects/allenet-bakers/cover.webp",
+    "width": 2400,
+    "height": 1500,
+    "aspectRatio": 1.6
+  },
+  "/images/projects/allenet-bakers/order-desktop.webp": {
+    "path": "/images/projects/allenet-bakers/order-desktop.webp",
+    "width": 2400,
+    "height": 1500,
+    "aspectRatio": 1.6
+  },
+  "/images/projects/allenet-bakers/prices-desktop.webp": {
+    "path": "/images/projects/allenet-bakers/prices-desktop.webp",
+    "width": 2400,
+    "height": 1500,
+    "aspectRatio": 1.6
+  },
+  "/images/projects/dogear/capture-desktop.webp": {
+    "path": "/images/projects/dogear/capture-desktop.webp",
+    "width": 2400,
+    "height": 1500,
+    "aspectRatio": 1.6
+  },
+  "/images/projects/dogear/capture-mobile.webp": {
+    "path": "/images/projects/dogear/capture-mobile.webp",
+    "width": 1109,
+    "height": 2400,
+    "aspectRatio": 0.4621
+  },
+  "/images/projects/dogear/cover.webp": {
+    "path": "/images/projects/dogear/cover.webp",
+    "width": 2400,
+    "height": 1500,
+    "aspectRatio": 1.6
+  },
   "/images/projects/gikuyu-translator/capture-desktop-full.webp": {
     "path": "/images/projects/gikuyu-translator/capture-desktop-full.webp",
     "width": 1440,
@@ -84,6 +138,12 @@ export const images = {
     "width": 2400,
     "height": 1500,
     "aspectRatio": 1.6
+  },
+  "/images/projects/neuro-growth/cover.webp": {
+    "path": "/images/projects/neuro-growth/cover.webp",
+    "width": 1513,
+    "height": 946,
+    "aspectRatio": 1.5994
   },
   "/images/projects/oppolia/capture-desktop-full.webp": {
     "path": "/images/projects/oppolia/capture-desktop-full.webp",
@@ -112,8 +172,8 @@ export const images = {
   "/images/projects/saka/capture-desktop-full.webp": {
     "path": "/images/projects/saka/capture-desktop-full.webp",
     "width": 1440,
-    "height": 4044,
-    "aspectRatio": 0.3561
+    "height": 3157,
+    "aspectRatio": 0.4561
   },
   "/images/projects/saka/capture-desktop.webp": {
     "path": "/images/projects/saka/capture-desktop.webp",
