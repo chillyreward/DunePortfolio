@@ -39,6 +39,17 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // The site moved to kidavi.me (Nov 2026). Old links on lennydev.vercel.app keep working.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'lennydev.vercel.app' }],
+        destination: 'https://kidavi.me/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
