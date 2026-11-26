@@ -196,8 +196,8 @@ export const images = {
   "/images/projects/smart-chama/capture-desktop-full.webp": {
     "path": "/images/projects/smart-chama/capture-desktop-full.webp",
     "width": 1440,
-    "height": 5372,
-    "aspectRatio": 0.2681
+    "height": 6401,
+    "aspectRatio": 0.225
   },
   "/images/projects/smart-chama/capture-desktop.webp": {
     "path": "/images/projects/smart-chama/capture-desktop.webp",

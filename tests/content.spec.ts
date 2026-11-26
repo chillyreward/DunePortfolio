@@ -36,6 +36,7 @@ test.describe('Content Accuracy & Invariant Assertions', () => {
     await expect(body).toContainText('Lenny Kidavi');
     await expect(body).toContainText('lennykidavik@gmail.com');
     await expect(body).toContainText('SmartChama');
+    await expect(body).toContainText('Akibora');
     await expect(body).toContainText('Saka');
     await expect(body).toContainText('Allenet Bakers');
     await expect(body).toContainText('Dogear');

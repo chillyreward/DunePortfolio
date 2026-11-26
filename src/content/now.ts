@@ -19,16 +19,6 @@ const rawNow: NowItem[] = [
     linkLabel: 'sakahapa.app',
   },
   {
-    id: 'akibora',
-    title: 'Akibora (formerly SmartChama)',
-    kind: 'Own product',
-    summary:
-      'Renaming and redesigning SmartChama from the ground up, web and mobile, and moving both onto one shared database so every button works the same everywhere.',
-    status: 'Redesign in progress',
-    href: null,
-    linkLabel: null,
-  },
-  {
     id: 'property-platform',
     title: 'Property advisory web app',
     kind: 'Client work',

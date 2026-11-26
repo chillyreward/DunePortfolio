@@ -3,36 +3,47 @@ import { img } from './image';
 
 const rawProjects: Project[] = [
   {
-    slug: 'smart-chama',
-    title: 'SmartChama',
-    tagline: 'Digital savings and loan management for African savings groups.',
+    slug: 'smart-chama', // URL kept from the SmartChama days
+    title: 'Akibora',
+    tagline: 'Savings group software for Kenya, formerly SmartChama. Every shilling your chama saves, kept in the open.',
     type: 'product',
     role: null, // TODO(lenny): confirm exact role
     credit: "Built by my team and me; now part of NeuroGrowth's product line.", // Confirmed by Lenny 2026-10-04
     year: 2026, // TODO(lenny): confirm project inception year if earlier
-    liveUrl: 'https://www.smartchama.tech', // TODO(lenny): confirm canonical domain vs vercel domain
+    liveUrl: 'https://www.smartchama.tech', // Serves Akibora (checked 2026-11-26)
     repoUrl: 'https://github.com/chillyreward/SmartChama',
     summary:
-      'Digital platform for Kenyan chama savings groups, automating M-Pesa contribution tracking, internal loans, Merry-Go-Round rotation schedules, and smart-contract verification.',
+      'Chama software that collects contributions over M-Pesa, runs the merry-go-round, welfare fund, loans and withdrawals in the open, and turns on-time saving into a downloadable credit passport. Won the Red, White & Build hackathon as SmartChama.',
     highlights: [
-      'Automated M-Pesa contribution tracking and internal loan management',
-      'Merry-Go-Round rotation schedule coordination',
-      'Solidity/Ethereum smart-contract security layer',
+      'Members pay contributions with an M-Pesa prompt; every payment lands in a record the whole group can see',
+      'Merry-go-round, welfare fund, loans and withdrawals, with a member vote before money leaves',
+      'Trust score from on-time payments, downloadable as a credit passport',
+      'Web app, Android app and a USSD menu for basic phones, all on one shared database',
     ],
-    // Story approved by Lenny 2026-10-04.
+    // Paragraphs 1–2 approved by Lenny 2026-10-04; paragraph 3 from the Nov 2026 relaunch (Lenny confirmed done 2026-11-26).
     story: [
       "Chamas run on trust, but most still track contributions, loans and Merry-Go-Round turns in notebooks and WhatsApp threads, so it's hard for members to see where the money is. My team and I built SmartChama to make that automatic and visible: M-Pesa contributions are tracked as they come in, internal loans and rotation schedules are managed in one place, and a Solidity smart-contract layer records the group's rules so no single person can quietly change them.",
       "The hardest part was the M-Pesa integration. The API is difficult to work with, but we got it working: members now pay with an M-Pesa STK push, and their contributions show up in the group's records as they happen.",
-      // Confirmed by Lenny 2026-11-23: renaming to Akibora, full front-end redesign, one database for web and app.
-      "SmartChama is now becoming Akibora. I'm redesigning the web and mobile apps from scratch, keeping the green brand and the original wallet logo, and moving both onto one shared database so everything works the same on the phone and the web.",
+      "After the hackathon we turned it into a real product and renamed it Akibora. I rebuilt the web and Android apps from scratch, keeping the green brand and the original wallet logo, moved both onto one shared database, and locked it down so money only moves through checked server functions. It's in early access: automatic M-Pesa payouts and SmartGrow, for investing idle group money, aren't open yet.",
     ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Solidity', 'Ethereum'], // TODO(lenny): confirm full tech stack
+    stack: [
+      'Next.js 16',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'Supabase (Postgres, Auth, Storage, Realtime)',
+      'M-Pesa Daraja',
+      'Expo (Android app)',
+      'Resend',
+      'Solidity',
+      'Vercel',
+    ],
     team: ['Lenny Kidavi', 'Rachael', 'Shilla', 'Nanjoli'],
-    cover: img('/images/projects/smart-chama/cover.webp', 'SmartChama landing page and dashboard preview'),
+    cover: img('/images/projects/smart-chama/cover.webp', 'Akibora homepage: Every shilling your chama saves, kept in the open'),
     gallery: [
-      img('/images/projects/smart-chama/capture-desktop.webp', 'SmartChama desktop overview'),
-      img('/images/projects/smart-chama/capture-mobile.webp', 'SmartChama mobile interface'),
-      img('/images/projects/smart-chama/capture-desktop-full.webp', 'SmartChama full landing page'),
+      img('/images/projects/smart-chama/capture-desktop.webp', 'Akibora homepage on desktop, with an example merry-go-round round'),
+      img('/images/projects/smart-chama/capture-mobile.webp', 'Akibora homepage on a phone'),
+      img('/images/projects/smart-chama/capture-desktop-full.webp', 'Akibora full homepage: how chamas work, where the money goes, credit passport and pricing'),
     ],
     featured: true,
     publish: true,

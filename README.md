@@ -13,9 +13,9 @@ The personal site of **Lenny Kidavi**: Computer Science student at CUEA in Nairo
 
 | Section | Projects |
 |---|---|
-| **Products and experiments** | [Saka](https://lennydev.vercel.app/work/saka) (local services marketplace, founder) · [SmartChama](https://lennydev.vercel.app/work/smart-chama) (chama savings, hackathon winner, becoming Akibora) · [Dogear](https://lennydev.vercel.app/work/dogear) (Spotify shuffle that remembers your place) · [Gikuyu Translator](https://lennydev.vercel.app/work/gikuyu-translator) |
+| **Products and experiments** | [Saka](https://lennydev.vercel.app/work/saka) (local services marketplace, founder) · [Akibora](https://lennydev.vercel.app/work/smart-chama) (chama savings, formerly SmartChama, hackathon winner) · [Dogear](https://lennydev.vercel.app/work/dogear) (Spotify shuffle that remembers your place) · [Gikuyu Translator](https://lennydev.vercel.app/work/gikuyu-translator) |
 | **Client work** | [Allenet Bakers](https://lennydev.vercel.app/work/allenet-bakers) (rebrand and website) · [NeuroGrowth](https://lennydev.vercel.app/work/neuro-growth) · [Oppolia Woodworths Kenya](https://lennydev.vercel.app/work/oppolia) · [Sucre Bushworks](https://lennydev.vercel.app/work/sucre-bushworks) |
-| **Currently building** | Saka for Android · Akibora redesign · a property advisory web app · a 3D interior design tool |
+| **Currently building** | Saka for Android · a property advisory web app · a 3D interior design tool |
 | **Hackathons** | 1st place, Red, White & Build US–Kenya Hackathon (U.S. Embassy Kenya, Feb 2026) · 2nd place, Beorchild |
 
 Each project has a case study at `/work/<slug>` with its story, role, stack and screenshots. The CV at `/cv` is rendered from the same content and exported as a two-page PDF.

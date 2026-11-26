@@ -21,7 +21,7 @@ export const cv = {
       location: 'Nairobi, Kenya',
       period: '2025 – present',
       points: [
-        'Built SmartChama with a team of four: digital savings and loan management for chamas, with a Solidity/Ethereum smart-contract layer. Winner of Red, White & Build 2026.',
+        'Built SmartChama with a team of four, winning Red, White & Build 2026, then relaunched it as Akibora: chama savings over M-Pesa with a credit passport, rebuilt for web and Android on one shared database.',
         'Main founder of Saka, a team of five building a marketplace for verified local professionals and businesses in Nairobi: rebuilt its database with trust rules enforced in Postgres, launched sakahapa.app, and building its Android app.',
         'Built Dogear, a Spotify companion that keeps a fixed shuffle per playlist and resumes at the exact song and second.',
         'Client work: full rebrand and website for Allenet Bakers; websites for Oppolia Woodworths Kenya and Sucre Bushworks; led the NeuroGrowth Tech website upgrade.',
