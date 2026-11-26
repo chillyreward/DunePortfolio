@@ -51,7 +51,7 @@ async function main() {
     const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
     assert(sitemapRes.status === 200, `Sitemap HTTP 200 (actual: ${sitemapRes.status})`);
     const sitemapText = await sitemapRes.text();
-    assert(sitemapText.includes('<loc>https://lennydev.vercel.app</loc>') || sitemapText.includes('lennydev.vercel.app'), 'Sitemap contains home URL');
+    assert(sitemapText.includes('<loc>https://kidavi.me</loc>') || sitemapText.includes('kidavi.me'), 'Sitemap contains home URL');
     assert(sitemapText.includes('/work'), 'Sitemap contains /work');
     assert(sitemapText.includes('/about'), 'Sitemap contains /about');
     assert(sitemapText.includes('/cv'), 'Sitemap contains /cv');

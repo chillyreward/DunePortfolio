@@ -186,7 +186,7 @@ export function renderOgCard({
               color: c.ink2,
             }}
           >
-            lennydev.vercel.app
+            kidavi.me
           </span>
         </div>
 

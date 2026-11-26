@@ -41,7 +41,7 @@ export const cv = {
     github: 'GitHub',
     linkedin: 'LinkedIn',
   },
-  portfolioUrl: 'https://lennydev.vercel.app',
+  portfolioUrl: 'https://kidavi.me',
   whatsapp: 'WhatsApp',
   download: 'Download CV',
   downloadFileName: 'Lenny-Kidavi-CV.pdf',

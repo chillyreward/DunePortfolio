@@ -14,4 +14,4 @@ Run in order. Stop at the first failure, explain it, and propose a fix.
 4. `npm run tokens:contrast`, `npx tsc --noEmit`, `npm run lint`, `npm run test:e2e`.
 5. Summarise what's going out (commits since the last push: `git log origin/main..HEAD --oneline`) and **ask for approval to push**.
 6. On approval: commit anything pending with a clear message, `git push`. Tell Lenny Vercel is deploying.
-7. After Lenny says the deploy is live: `BASE_URL=https://lennydev.vercel.app npm run test:smoke`, and report the results.
+7. After Lenny says the deploy is live: `BASE_URL=https://kidavi.me npm run test:smoke`, and report the results.

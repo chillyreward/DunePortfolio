@@ -2,7 +2,7 @@
 
 The personal site of **Lenny Kidavi**: Computer Science student at CUEA in Nairobi, independent developer who designs and builds products end to end, and hackathon winner working toward machine learning engineering.
 
-**Live:** [lennydev.vercel.app](https://lennydev.vercel.app) · [CV](https://lennydev.vercel.app/cv) · [GitHub profile](https://github.com/chillyreward)
+**Live:** [kidavi.me](https://kidavi.me) · [CV](https://kidavi.me/cv) · [GitHub profile](https://github.com/chillyreward)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/home-dark.jpg">
@@ -13,8 +13,8 @@ The personal site of **Lenny Kidavi**: Computer Science student at CUEA in Nairo
 
 | Section | Projects |
 |---|---|
-| **Products and experiments** | [Saka](https://lennydev.vercel.app/work/saka) (local services marketplace, founder) · [Akibora](https://lennydev.vercel.app/work/smart-chama) (chama savings, formerly SmartChama, hackathon winner) · [Dogear](https://lennydev.vercel.app/work/dogear) (Spotify shuffle that remembers your place) · [Gikuyu Translator](https://lennydev.vercel.app/work/gikuyu-translator) |
-| **Client work** | [Allenet Bakers](https://lennydev.vercel.app/work/allenet-bakers) (rebrand and website) · [NeuroGrowth](https://lennydev.vercel.app/work/neuro-growth) · [Oppolia Woodworths Kenya](https://lennydev.vercel.app/work/oppolia) · [Sucre Bushworks](https://lennydev.vercel.app/work/sucre-bushworks) |
+| **Products and experiments** | [Saka](https://kidavi.me/work/saka) (local services marketplace, founder) · [Akibora](https://kidavi.me/work/smart-chama) (chama savings, formerly SmartChama, hackathon winner) · [Dogear](https://kidavi.me/work/dogear) (Spotify shuffle that remembers your place) · [Gikuyu Translator](https://kidavi.me/work/gikuyu-translator) |
+| **Client work** | [Allenet Bakers](https://kidavi.me/work/allenet-bakers) (rebrand and website) · [NeuroGrowth](https://kidavi.me/work/neuro-growth) · [Oppolia Woodworths Kenya](https://kidavi.me/work/oppolia) · [Sucre Bushworks](https://kidavi.me/work/sucre-bushworks) |
 | **Currently building** | Saka for Android · a property advisory web app · a 3D interior design tool |
 | **Hackathons** | 1st place, Red, White & Build US–Kenya Hackathon (U.S. Embassy Kenya, Feb 2026) · 2nd place, Beorchild |
 
@@ -70,7 +70,7 @@ npm run dev            # http://localhost:3000
 
 | Variable | Needed | Notes |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical URL, e.g. `https://lennydev.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical URL, e.g. `https://kidavi.me` |
 | `RESEND_API_KEY` | Production | Sends contact form messages |
 | `CONTACT_TO` | Yes | Inbox for messages (`lennykidavik@gmail.com`) |
 | `CONTACT_FROM` | Yes | Sender, e.g. `Lenny Kidavi Portfolio <onboarding@resend.dev>` |

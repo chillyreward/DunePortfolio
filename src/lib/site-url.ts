@@ -16,13 +16,13 @@ export function getSiteUrl(): string {
     return `https://${vercelUrl}`;
   }
 
-  return 'https://lennydev.vercel.app';
+  return 'https://kidavi.me';
 }
 
 export function getMetadataBase(): URL {
   try {
     return new URL(getSiteUrl());
   } catch {
-    return new URL('https://lennydev.vercel.app');
+    return new URL('https://kidavi.me');
   }
 }

@@ -76,7 +76,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
     author: {
       '@type': 'Person',
       name: 'Lenny Kidavi',
-      url: 'https://lennydev.vercel.app',
+      url: 'https://kidavi.me',
     },
     ...(project.cover ? { image: project.cover.src } : {}),
     ...(project.liveUrl ? { url: project.liveUrl } : {}),
