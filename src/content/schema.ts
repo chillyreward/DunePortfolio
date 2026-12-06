@@ -12,6 +12,7 @@ export const ProjectSlugSchema = z.enum([
   'smart-chama',
   'saka',
   'dogear',
+  'idea-quest',
   'oppolia',
   'sucre-bushworks',
   'gikuyu-translator',

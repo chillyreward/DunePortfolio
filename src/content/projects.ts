@@ -19,12 +19,13 @@ const rawProjects: Project[] = [
       'Merry-go-round, welfare fund, loans and withdrawals, with a member vote before money leaves',
       'Trust score from on-time payments, downloadable as a credit passport',
       'Web app, Android app and a USSD menu for basic phones, all on one shared database',
+      'Sign-up checks email with a 6-digit code; sign-in by password, email code or Google',
     ],
     // Paragraphs 1–2 approved by Lenny 2026-10-04; paragraph 3 from the Nov 2026 relaunch (Lenny confirmed done 2026-11-26).
     story: [
       "Chamas run on trust, but most still track contributions, loans and Merry-Go-Round turns in notebooks and WhatsApp threads, so it's hard for members to see where the money is. My team and I built SmartChama to make that automatic and visible: M-Pesa contributions are tracked as they come in, internal loans and rotation schedules are managed in one place, and a Solidity smart-contract layer records the group's rules so no single person can quietly change them.",
       "The hardest part was the M-Pesa integration. The API is difficult to work with, but we got it working: members now pay with an M-Pesa STK push, and their contributions show up in the group's records as they happen.",
-      "After the hackathon we turned it into a real product and renamed it Akibora. I rebuilt the web and Android apps from scratch, keeping the green brand and the original wallet logo, moved both onto one shared database, and locked it down so money only moves through checked server functions. It's in early access: automatic M-Pesa payouts and SmartGrow, for investing idle group money, aren't open yet.",
+      "After the hackathon we turned it into a real product and renamed it Akibora. I rebuilt the web and Android apps from scratch, keeping the green brand and the original wallet logo, moved both onto one shared database, and locked it down so money only moves through checked server functions. In December I added 6-digit email codes for sign-up, sign-in and password resets, a clearer sign-up order, and illustrations of chama life across the website and app. It's in early access: automatic M-Pesa payouts and SmartGrow, for investing idle group money, aren't open yet.",
     ],
     stack: [
       'Next.js 16',
@@ -65,12 +66,15 @@ const rawProjects: Project[] = [
       'Inquiry-first flow: chat, get a quote, accept it, pay the provider directly with M-Pesa',
       'Zero commission, and no invented reviews or counts: ratings come only from real completed jobs',
       'Lightweight Android app (about 1–2 MB) on the same database as the website',
+      'The whole site in English, Kiswahili and Gĩkũyũ (beta)',
+      'Sign in with a 6-digit email code, a password or Google',
     ],
     // Paragraphs 1–2 approved by Lenny 2026-10-04; paragraph 3 from Nov 2026 updates (DB rebuild, soft launch, Android app).
     story: [
       "Finding a plumber, electrician, salon or mechanic you can trust in Nairobi usually means asking around. Saka is a marketplace for finding verified local professionals and businesses near you, starting in Nairobi. It's inquiry-first: you message a provider directly, agree on the job, and pay them straight through M-Pesa. Saka takes no commission. I'm the main founder, and we're a team of five.",
       "The hardest part is finding the right people: identifying skilled providers and checking them before we approve them on Saka, because the marketplace is only as good as the people listed on it.",
       "In November 2026 I rebuilt the database from scratch so the trust rules live in Postgres itself: nobody can verify themselves or edit their own ratings, and a job can only be reviewed after it's done. We moved to free OpenStreetMap maps, connected sakahapa.app, and started a soft launch that onboards professionals first. I'm now building the Android app, a tiny shell around the website so it fits on phones with little storage.",
+      "Then came a big week of features: the whole site in Kiswahili and Gĩkũyũ, sign-in with 6-digit email codes or Google, 26 more everyday trades plus bakeries, home help and pets, before-and-after photos on a pro's work, working hours with a 'working right now?' status, and a 'What is this page?' guide on every dashboard page.",
     ],
     stack: [
       'Next.js 14',
@@ -128,6 +132,39 @@ const rawProjects: Project[] = [
       img('/images/projects/dogear/capture-mobile.webp', 'Dogear landing page on a phone'),
     ],
     featured: true,
+    publish: true,
+    permission: true,
+  },
+  {
+    slug: 'idea-quest',
+    title: 'Idea Quest',
+    tagline: 'A story game that walks teen squads through an AI pitchathon, from first prompt to final pitch.',
+    type: 'experiment',
+    role: 'Designer and developer',
+    year: 2026,
+    liveUrl: 'https://idea-quest-ruddy.vercel.app',
+    repoUrl: null, // Private repository
+    summary:
+      'Event-day web app for the Youth AI & Innovation Pitchathon in Mombasa: an original adventure with Kenyan heroes, six missions with short games, and a host dashboard that tracks every squad live.',
+    highlights: [
+      'An original story: seven Kenyan heroes against Static, told in comic panels',
+      'Six missions with short games on checking AI, spotting problems, prompting and pitching',
+      'Built for squads of 4–5 sharing one laptop: big tap targets, readable from a metre away',
+      'Works offline once loaded, because venue Wi-Fi may fail',
+      'Host HQ: the organiser signs in with her own code and tracks and awards squads live',
+    ],
+    story: [
+      "Idea Quest was the event-day app for the Youth AI & Innovation Pitchathon in Mombasa on 1 December 2026, for teenage beginners working in squads around one shared laptop. Instead of a slide of instructions, each squad plays through an original adventure: seven heroes against a villain called Static, six gems to win, and a short game at each mission that teaches a real skill, like checking what an AI says or writing a better prompt.",
+      "It had to survive a real venue: weak Wi-Fi, borrowed laptops and a room full of 13 to 17 year olds. So progress saves on each laptop and the app works offline once loaded. Nothing personal is stored about the kids, just a squad name and first names. The host gets her own sign-in code and a live dashboard to see where every squad is and award gems.",
+    ],
+    stack: ['Vite', 'React 18', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Zustand', 'Supabase (Realtime)', 'PWA', 'Vercel'],
+    team: null,
+    cover: img('/images/projects/idea-quest/cover.webp', 'Idea Quest home screen: Six gems. One squad. Beat Static!'),
+    gallery: [
+      img('/images/projects/idea-quest/capture-desktop.webp', 'Idea Quest home screen on a laptop, with the seven heroes on the beach'),
+      img('/images/projects/idea-quest/capture-mobile.webp', 'Idea Quest home screen on a phone'),
+    ],
+    featured: false,
     publish: true,
     permission: true,
   },

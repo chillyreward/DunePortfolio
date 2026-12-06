@@ -139,6 +139,24 @@ export const images = {
     "height": 1500,
     "aspectRatio": 1.6
   },
+  "/images/projects/idea-quest/capture-desktop.webp": {
+    "path": "/images/projects/idea-quest/capture-desktop.webp",
+    "width": 2400,
+    "height": 1500,
+    "aspectRatio": 1.6
+  },
+  "/images/projects/idea-quest/capture-mobile.webp": {
+    "path": "/images/projects/idea-quest/capture-mobile.webp",
+    "width": 1109,
+    "height": 2400,
+    "aspectRatio": 0.4621
+  },
+  "/images/projects/idea-quest/cover.webp": {
+    "path": "/images/projects/idea-quest/cover.webp",
+    "width": 2400,
+    "height": 1500,
+    "aspectRatio": 1.6
+  },
   "/images/projects/neuro-growth/cover.webp": {
     "path": "/images/projects/neuro-growth/cover.webp",
     "width": 1513,

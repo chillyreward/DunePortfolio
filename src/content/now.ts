@@ -19,6 +19,16 @@ const rawNow: NowItem[] = [
     linkLabel: 'sakahapa.app',
   },
   {
+    id: 'sakakeja',
+    title: 'SakaKeja',
+    kind: 'University group project',
+    summary:
+      'Off-campus housing finder for students: verified hostel listings near each campus, viewing and booking requests, and admin checks on every listing. Python backend on a MySQL database, built with one partner for my OOP unit.',
+    status: 'Backend connected',
+    href: 'https://github.com/chillyreward/Sakakeja',
+    linkLabel: 'Code on GitHub',
+  },
+  {
     id: 'property-platform',
     title: 'Property advisory web app',
     kind: 'Client work',
